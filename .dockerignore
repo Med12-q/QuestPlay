@@ -1,0 +1,14 @@
+node_modules
+.git
+.gitignore
+.local
+attached_assets
+**/node_modules
+**/.turbo
+**/dist
+**/.env
+*.log
+README.md
+.replit
+.replit-artifact
+replit.md

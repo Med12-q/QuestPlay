@@ -27,7 +27,8 @@ export function Avatar({ src, name, size = "md", className = "", isVerified }: A
         )}
       </div>
       {isVerified && (
-        <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full gradient-primary flex items-center justify-center text-[8px] text-white font-bold">✓</span>
+        <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[8px] text-white font-bold"
+          style={{ background: "linear-gradient(135deg, #ff2020, #00c8ff)", boxShadow: "0 0 6px rgba(0,200,255,0.5)" }}>✓</span>
       )}
     </div>
   );

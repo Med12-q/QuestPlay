@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Camera, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Zap } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
@@ -29,91 +29,82 @@ export default function RegisterPage() {
     }
   };
 
+  const inputClass = "w-full px-3 py-2.5 bg-secondary border border-border rounded-xl text-sm text-foreground placeholder-muted-foreground focus:outline-none transition-all";
+
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4 relative overflow-hidden">
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full opacity-20 blur-3xl" style={{ background: "radial-gradient(circle, hsl(265 75% 62%), transparent)" }} />
-      <div className="absolute bottom-1/4 left-1/4 w-80 h-80 rounded-full opacity-15 blur-3xl" style={{ background: "radial-gradient(circle, hsl(320 70% 60%), transparent)" }} />
+      <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
+        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full opacity-10 blur-3xl" style={{ background: "radial-gradient(circle, #00c8ff, transparent)" }} />
+        <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full opacity-10 blur-3xl" style={{ background: "radial-gradient(circle, #ff1a1a, transparent)" }} />
+        <div className="absolute inset-0 scanlines opacity-40" />
+      </div>
 
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-md"
+        className="w-full max-w-md relative z-10"
       >
-        <div className="glass rounded-3xl p-8 border border-border/50">
-          <div className="flex flex-col items-center mb-8">
-            <div className="w-16 h-16 rounded-2xl gradient-primary flex items-center justify-center mb-4 shadow-lg">
-              <Camera className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-3xl font-bold gradient-text">SnapQuest</h1>
-            <p className="text-muted-foreground mt-1 text-sm">Rejoins la communaute</p>
+        <div className="glass rounded-3xl p-8 border border-white/5 gradient-border">
+          <div className="flex flex-col items-center mb-7">
+            <motion.div
+              initial={{ scale: 0.8 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", stiffness: 200 }}
+              className="w-16 h-16 rounded-2xl flex items-center justify-center mb-3 relative"
+              style={{ background: "linear-gradient(135deg, #ff2020, #000, #00c8ff)" }}
+            >
+              <Zap className="w-7 h-7 text-white" fill="white" />
+            </motion.div>
+            <h1 className="text-3xl font-black tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+              <span className="gradient-text">Quest</span><span className="text-white">Play</span>
+            </h1>
+            <p className="text-muted-foreground mt-1 text-xs tracking-widest uppercase">Créer un compte</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-foreground mb-1.5">Nom d'utilisateur *</label>
-                <input
-                  type="text"
-                  data-testid="input-username"
-                  value={form.username}
-                  onChange={e => update("username", e.target.value)}
-                  placeholder="username"
-                  className="w-full px-3 py-2.5 bg-secondary border border-border rounded-xl text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all"
-                />
+                <label className="block text-xs font-semibold text-muted-foreground mb-1.5 uppercase tracking-wider">Username *</label>
+                <input type="text" data-testid="input-username" value={form.username} onChange={e => update("username", e.target.value)} placeholder="username" className={inputClass}
+                  onFocus={e => e.currentTarget.style.boxShadow = "0 0 0 1px rgba(0,200,255,0.5), 0 0 12px rgba(0,200,255,0.1)"}
+                  onBlur={e => e.currentTarget.style.boxShadow = "none"} />
               </div>
               <div>
-                <label className="block text-xs font-medium text-foreground mb-1.5">Nom affiché *</label>
-                <input
-                  type="text"
-                  data-testid="input-displayName"
-                  value={form.displayName}
-                  onChange={e => update("displayName", e.target.value)}
-                  placeholder="Ton Nom"
-                  className="w-full px-3 py-2.5 bg-secondary border border-border rounded-xl text-sm text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all"
-                />
+                <label className="block text-xs font-semibold text-muted-foreground mb-1.5 uppercase tracking-wider">Nom affiché *</label>
+                <input type="text" data-testid="input-displayName" value={form.displayName} onChange={e => update("displayName", e.target.value)} placeholder="Ton Nom" className={inputClass}
+                  onFocus={e => e.currentTarget.style.boxShadow = "0 0 0 1px rgba(0,200,255,0.5), 0 0 12px rgba(0,200,255,0.1)"}
+                  onBlur={e => e.currentTarget.style.boxShadow = "none"} />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-foreground mb-1.5">Email *</label>
-              <input
-                type="email"
-                data-testid="input-email"
-                value={form.email}
-                onChange={e => update("email", e.target.value)}
-                placeholder="toi@exemple.com"
-                className="w-full px-4 py-3 bg-secondary border border-border rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all"
-              />
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5 uppercase tracking-wider">Email *</label>
+              <input type="email" data-testid="input-email" value={form.email} onChange={e => update("email", e.target.value)} placeholder="toi@exemple.com"
+                className="w-full px-4 py-3 bg-secondary border border-border rounded-xl text-foreground placeholder-muted-foreground focus:outline-none transition-all"
+                onFocus={e => e.currentTarget.style.boxShadow = "0 0 0 1px rgba(0,200,255,0.5), 0 0 12px rgba(0,200,255,0.1)"}
+                onBlur={e => e.currentTarget.style.boxShadow = "none"} />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-foreground mb-1.5">Mot de passe *</label>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5 uppercase tracking-wider">Mot de passe *</label>
               <div className="relative">
-                <input
-                  type={showPass ? "text" : "password"}
-                  data-testid="input-password"
-                  value={form.password}
-                  onChange={e => update("password", e.target.value)}
-                  placeholder="min. 6 caracteres"
-                  className="w-full px-4 py-3 bg-secondary border border-border rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all pr-12"
-                />
-                <button type="button" onClick={() => setShowPass(p => !p)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+                <input type={showPass ? "text" : "password"} data-testid="input-password" value={form.password} onChange={e => update("password", e.target.value)} placeholder="min. 6 caractères"
+                  className="w-full px-4 py-3 bg-secondary border border-border rounded-xl text-foreground placeholder-muted-foreground focus:outline-none transition-all pr-12"
+                  onFocus={e => e.currentTarget.style.boxShadow = "0 0 0 1px rgba(0,200,255,0.5), 0 0 12px rgba(0,200,255,0.1)"}
+                  onBlur={e => e.currentTarget.style.boxShadow = "none"} />
+                <button type="button" onClick={() => setShowPass(p => !p)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary transition-colors">
                   {showPass ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-foreground mb-1.5">Bio (optionnel)</label>
-              <textarea
-                data-testid="input-bio"
-                value={form.bio}
-                onChange={e => update("bio", e.target.value)}
-                placeholder="Parle-nous de toi..."
-                rows={2}
-                className="w-full px-4 py-3 bg-secondary border border-border rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all resize-none text-sm"
-              />
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5 uppercase tracking-wider">Bio (optionnel)</label>
+              <textarea data-testid="input-bio" value={form.bio} onChange={e => update("bio", e.target.value)} placeholder="Parle-nous de toi..." rows={2}
+                className="w-full px-4 py-3 bg-secondary border border-border rounded-xl text-foreground placeholder-muted-foreground focus:outline-none transition-all resize-none text-sm"
+                onFocus={e => e.currentTarget.style.boxShadow = "0 0 0 1px rgba(0,200,255,0.5), 0 0 12px rgba(0,200,255,0.1)"}
+                onBlur={e => e.currentTarget.style.boxShadow = "none"} />
             </div>
 
             <motion.button
@@ -122,19 +113,24 @@ export default function RegisterPage() {
               type="submit"
               data-testid="button-register"
               disabled={loading || !form.username || !form.displayName || !form.email || !form.password}
-              className="w-full py-3 rounded-xl gradient-primary text-white font-semibold text-base shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all mt-2"
+              className="w-full py-3.5 rounded-xl text-white font-bold text-base disabled:opacity-40 disabled:cursor-not-allowed transition-all mt-1"
+              style={{ background: "linear-gradient(135deg, #ff2020 0%, #00c8ff 100%)" }}
             >
-              {loading ? "Inscription..." : "Creer mon compte"}
+              {loading ? "INSCRIPTION..." : "CRÉER MON COMPTE"}
             </motion.button>
           </form>
 
-          <p className="text-center text-sm text-muted-foreground mt-6">
-            Deja un compte ?{" "}
+          <p className="text-center text-sm text-muted-foreground mt-5">
+            Déjà un compte ?{" "}
             <Link href="/">
-              <span className="text-primary font-semibold hover:text-primary/80 transition-colors cursor-pointer">Se connecter</span>
+              <span className="font-semibold hover:opacity-80 transition-opacity cursor-pointer" style={{ color: "#00c8ff" }}>Se connecter</span>
             </Link>
           </p>
         </div>
+
+        <p className="text-center text-xs text-muted-foreground/40 mt-5 tracking-wide select-none">
+          ρσɯҽɾҽԃ Ⴆყ ᴠᴀʀɴᴏx✦ᴘʀɪᴍᴇ
+        </p>
       </motion.div>
     </div>
   );
